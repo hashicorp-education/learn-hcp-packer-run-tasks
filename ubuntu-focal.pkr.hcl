@@ -30,23 +30,24 @@ source "amazon-ebs" "basic-example-east" {
   ami_name       = "packer_AWS_{{timestamp}}_v${var.version}"
 }
 
-build {
-  hcp_packer_registry {
-    bucket_name = "learn-packer-run-tasks"
-    description = <<EOT
+hcp_packer_registry {
+  bucket_name = "learn-packer-run-tasks"
+  description = <<EOT
 Some nice description about the image being published to HCP Packer Registry.
-    EOT
-    bucket_labels = {
-      "owner"          = "platform-team"
-      "os"             = "Ubuntu",
-      "ubuntu-version" = "Focal 20.04",
-    }
-
-    build_labels = {
-      "build-time"   = timestamp()
-      "build-source" = basename(path.cwd)
-    }
+  EOT
+  bucket_labels = {
+    "owner"          = "platform-team"
+    "os"             = "Ubuntu",
+    "ubuntu-version" = "Focal 20.04",
   }
+
+  build_labels = {
+    "build-time"   = timestamp()
+    "build-source" = basename(path.cwd)
+  }
+}
+
+build {
   sources = [
     "source.amazon-ebs.basic-example-east"
   ]
